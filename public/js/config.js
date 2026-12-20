@@ -169,3 +169,18 @@ export const FEEDBACK_FORGET_AFTER_MIN = 240;
 // ML policy (see scripts/ml/README.md): the browser only uses public/model.json
 // if the offline trainer wrote it AND marked it as beating the formula baseline.
 export const MODEL_URL = "./model.json";
+
+// ---------------------------------------------------------------------------
+// 3. Push notifications (FCM Web Push)
+// ---------------------------------------------------------------------------
+// Generate manually in Firebase console:
+//   Project settings -> Cloud Messaging -> Web Push certificates -> Generate key pair
+// Paste the public key here (it is public by design, like FIREBASE_CONFIG).
+export const FCM_VAPID_PUBLIC_KEY = "BPd0jF3F70YNIt0c8WID4kBJscHXQVOhhZYykdEZ67pP7nf2YTNjx06Eqq_oX1ACfUWcG6kpwjzAyOj8AzGU_2Y";
+
+export const REMINDER_LIMITS = Object.freeze({
+  maxReminders: 6,
+  minLeadMin: 5,
+  maxLeadMin: 20,
+  defaultLeadMin: 10,
+});

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CafeQ — break reminders</title>
+  <meta name="theme-color" content="#b96222">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("cafeq.theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <a class="logo" href="./">← CafeQ</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Theme</button>
+    </header>
+
+    <h1>Break reminders</h1>
+    <p class="tagline">Get one quiet heads-up before class ends, with the best cafe right now.</p>
+
+    <div id="ios-hint" class="warn-banner" hidden>
+      On iPhone/iPad, push reminders require <strong>iOS 16.4+</strong> and adding CafeQ to your
+      <strong>Home Screen</strong> (Share → Add to Home Screen) first.
+    </div>
+
+    <div id="unsupported-hint" class="warn-banner" hidden>
+      This browser does not support Web Push notifications. Try Chrome, Edge, Firefox, or Safari 16.4+ on Home Screen.
+    </div>
+
+    <div id="notice" role="status" aria-live="polite"></div>
+
+    <section class="panel" id="enable-panel">
+      <button id="enable-btn" class="btn primary" type="button">🔔 Remind me before my break</button>
+      <p class="hint" id="perm-status" style="margin-top:0.5rem"></p>
+    </section>
+
+    <section class="panel" id="controls-panel" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+          <input id="pause-all" type="checkbox">
+          <span>Pause all reminders (exams / holidays)</span>
+        </label>
+        <button id="opt-out-btn" class="chip" type="button">Turn off &amp; delete token</button>
+      </div>
+    </section>
+
+    <section class="panel" id="form-panel" hidden>
+      <h2 id="form-title" style="font-size:1.05rem;margin-bottom:0.75rem">Add a reminder</h2>
+      <form id="reminder-form">
+        <input id="edit-id" type="hidden" value="">
+
+        <label class="field">
+          <span>Class ends at</span>
+          <input id="class-end" type="time" required value="12:30">
+        </label>
+
+        <fieldset class="field" style="border:none;padding:0;margin:0.75rem 0">
+          <legend style="font-size:0.9rem;margin-bottom:0.35rem">Weekdays</legend>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <label class="chip"><input type="checkbox" name="day" value="1" checked> Mon</label>
+            <label class="chip"><input type="checkbox" name="day" value="2" checked> Tue</label>
+            <label class="chip"><input type="checkbox" name="day" value="3" checked> Wed</label>
+            <label class="chip"><input type="checkbox" name="day" value="4" checked> Thu</label>
+            <label class="chip"><input type="checkbox" name="day" value="5" checked> Fri</label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span>Notify me <strong id="lead-val">10</strong> min before class ends</span>
+          <input id="lead-min" type="range" min="5" max="20" step="1" value="10">
+        </label>
+
+        <p class="hint" id="computed-at" style="margin:0.5rem 0">Reminder fires at <strong>12:20</strong>.</p>
+
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem">
+          <button id="save-btn" class="btn primary" type="submit">Save reminder</button>
+          <button id="cancel-edit-btn" class="chip" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="list-panel" hidden>
+      <h2 style="font-size:1.05rem;margin-bottom:0.5rem">Your reminders (<span id="rem-count">0</span>/6)</h2>
+      <ul id="reminder-list" style="list-style:none;padding:0;margin:0;display:grid;gap:0.6rem"></ul>
+    </section>
+
+    <p class="fineprint">
+      Only your reminder times, weekdays, timezone, and an anonymous device token are stored.
+      No names, timetables, or location history.
+    </p>
+  </main>
+
+  <script type="module">
+    import { initTheme } from "./js/theme.js";
+    initTheme();
+  </script>
+  <script type="module" src="./js/reminders.js"></script>
+</body>
+</html>

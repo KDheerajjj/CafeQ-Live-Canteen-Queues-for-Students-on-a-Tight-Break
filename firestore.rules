@@ -154,6 +154,18 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ---- Push-notification subscriptions (one doc per anonymous uid) --------
+    match /subscriptions/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'token', 'tz', 'paused', 'start_point', 'reminders', 'slots', 'created_at', 'updated_at'
+        ])
+        && request.resource.data.token is string && request.resource.data.token.size() < 4096
+        && request.resource.data.reminders is list && request.resource.data.reminders.size() <= 6
+        && request.resource.data.updated_at == request.time;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

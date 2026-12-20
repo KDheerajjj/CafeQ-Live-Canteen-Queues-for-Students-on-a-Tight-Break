@@ -502,12 +502,28 @@ The ML side: `py -3 scripts/ml/train.py --data scripts/ml/data/synthetic_feedbac
 the whole pipeline on synthetic data. The JS tree walker matched sklearn to 0.0001 min on the
 parity samples.
 
+## Push notifications (break reminders)
+
+Students can opt in on [public/reminders.html](public/reminders.html) ("🔔 Remind me before my break")
+to get one quiet notification 5–20 min before class ends, using the same `status-engine.js` wait
+estimates as the dashboard.
+
+- **What's implemented:** `public/reminders.html` + `public/js/reminders.js` (subscribe, pause/edit/delete,
+  opt-out, iOS Home Screen hint), single-worker FCM in `public/service-worker.js`, `subscriptions/{uid}`
+  rules & `slots` index, `scripts/send-reminders.js` (with `--dry-run` and 60-day stale-token cleanup),
+  and `.github/workflows/send-reminders.yml` (runs every 5 min + `workflow_dispatch`).
+- **One-time VAPID key:** In Firebase Console → **Project settings → Cloud Messaging → Web Push
+  certificates → Generate key pair**, paste the public key into `FCM_VAPID_PUBLIC_KEY` in
+  `public/js/config.js`, then run `npm run deploy:rules` and `npm run deploy:hosting`.
+- **GitHub secret (`FIREBASE_SERVICE_ACCOUNT`):** Create a **new** service account with **only**
+  Firestore and FCM permissions (do **not** reuse the seeding key) and add its JSON as the
+  `FIREBASE_SERVICE_ACCOUNT` repository secret.
+- **60-day inactivity caveat:** GitHub disables scheduled workflows after 60 days with no repository
+  activity. Push a commit or manually re-enable the workflow each term.
+
 ## Future work
 
 Not built in Phase 1. Look for `TODO(phase-2-…)` comments in the code.
-- **Push or reminder notifications** (FCM) before a chosen time, e.g. "10 minutes before class
-  ends: Mingos Canteen has no wait". Requirements, design and the free-hosting options are in
-  [docs/push-notifications.md](docs/push-notifications.md).
 - **Train the ML model** once ≥ 150–200 real feedback answers exist. The pipeline is built (see
   [Formula vs ML](#formula-vs-ml)); the data isn't collected yet.
 - **Collect prep times** for the 328 menu items in `seed/menus/` (vendor or timed).

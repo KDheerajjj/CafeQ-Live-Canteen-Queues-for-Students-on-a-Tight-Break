@@ -13,7 +13,7 @@
 // The activate handler deletes every cache whose name differs, so installed
 // apps drop the old icon/UI instead of serving stale copies.
 
-const CACHE_VERSION = "cafeq-cache-v7";
+const CACHE_VERSION = "cafeq-cache-v8";
 // model.json is NOT precached: it usually does not exist (the app then uses the
 // formula). When it does, the network-first handler below caches it on first use.
 const SHELL = [
@@ -21,6 +21,7 @@ const SHELL = [
   "./index.html",
   "./report.html",
   "./worthit.html",
+  "./reminders.html",
   "./admin.html",
   "./css/styles.css",
   "./js/config.js",
@@ -39,6 +40,7 @@ const SHELL = [
   "./js/dashboard.js",
   "./js/report.js",
   "./js/worthit.js",
+  "./js/reminders.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -107,5 +109,41 @@ self.addEventListener("fetch", (event) => {
         // ignoreSearch so report.html?cafe=x still opens offline.
         caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match("./index.html"))
       )
+  );
+});
+
+// ---------------------------------------------------------------------------
+// Firebase Cloud Messaging (compat SDK, single service worker)
+// ---------------------------------------------------------------------------
+importScripts(
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js",
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"
+);
+
+firebase.initializeApp({
+  apiKey: "AIzaSyDrtZBHsaYhz5WYTzX5zhVwJr4Ay-_R_2c",
+  authDomain: "cafeq-8f5a4.firebaseapp.com",
+  projectId: "cafeq-8f5a4",
+  storageBucket: "cafeq-8f5a4.firebasestorage.app",
+  messagingSenderId: "1015247017714",
+  appId: "1:1015247017714:web:29151fac36058d1f65a26b",
+});
+
+// Initialize FCM background message handler.
+firebase.messaging();
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || "/";
+
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if (new URL(client.url).pathname === targetUrl && "focus" in client) {
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(targetUrl);
+    })
   );
 });

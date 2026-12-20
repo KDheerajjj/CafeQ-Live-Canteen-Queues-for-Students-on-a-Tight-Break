@@ -10,7 +10,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <script>/* theme before first paint: saved choice, else the phone setting (see js/theme.js) */try{var t=localStorage.getItem("cafeq.theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <script>try{var t=localStorage.getItem("cafeq.theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <!-- Student auth guard: redirect to login if no identity in localStorage -->
+  <script>if(!localStorage.getItem("cafeq.student.usn")){window.location.replace("./login.html");}</script>
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
@@ -19,12 +21,17 @@
       <a class="logo" href="./">CafeQ</a>
       <div class="top-actions">
         <span id="live" class="live off">connecting…</span>
+        <span id="student-name" class="hint" style="font-size:0.8rem"></span>
         <button id="theme-toggle" class="theme-toggle" type="button">Theme</button>
+        <button id="student-logout" class="theme-toggle" type="button" style="font-size:0.8rem">Sign out</button>
       </div>
     </header>
     <p class="tagline">One short break? See which cafe you can eat at and still get back to class.</p>
 
-    <a class="btn" href="./worthit.html">⏱ Will I make it?</a>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+      <a class="btn" href="./worthit.html">⏱ Will I make it?</a>
+      <a class="btn" href="./reminders.html">🔔 Break reminders</a>
+    </div>
 
     <div class="loc-bar">
       <button id="loc-toggle" class="chip" type="button" aria-pressed="false">📍 Use my location for walk times</button>
