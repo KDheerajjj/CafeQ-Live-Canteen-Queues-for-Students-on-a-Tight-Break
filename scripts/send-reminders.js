@@ -82,7 +82,9 @@ async function main() {
 
   // Load cafes & recent reports (last 15 min) once
   const cafesSnap = await db.collection("cafes").get();
-  const cafes = cafesSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  const cafes = cafesSnap.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .filter((c) => c.active !== false);
 
   const since = admin.firestore.Timestamp.fromMillis(nowMs - 15 * 60 * 1000);
   const reportsSnap = await db.collection("reports").where("created_at", ">=", since).get();
@@ -104,10 +106,22 @@ async function main() {
       if (!isReminderDue(rem, entry.matchedSlot, ist.dateStr)) continue;
 
       const availableMin = Number(rem.lead_min || 10) + 15;
-      const trips = cafes.map((cafe) =>
-        evaluateTrip({ cafe, status: statusesByCafe.get(cafe.id), availableMin })
-      );
-      const ranked = rankTrips(trips);
+      const trips = cafes.map((cafe) => {
+        const st = statusesByCafe.get(cafe.id);
+        const result = evaluateTrip({
+          availableMin,
+          walkMin: cafe.walk_min ?? 3,
+          status: st.level,
+          waitMin: st.waitMin,
+        });
+        return {
+          cafe,
+          status: st,
+          result,
+          verdict: result.verdict === "go" ? "Go" : result.verdict === "risky" ? "Risky" : "Skip",
+        };
+      });
+      const { ranked } = rankTrips(trips);
       const { title, body } = formatNotificationMessage(ranked, rem.lead_min || 10);
 
       if (DRY_RUN) {
