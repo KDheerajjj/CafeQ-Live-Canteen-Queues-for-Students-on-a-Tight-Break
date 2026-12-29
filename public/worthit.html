@@ -9,7 +9,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <script>/* theme before first paint: saved choice, else the phone setting (see js/theme.js) */try{var t=localStorage.getItem("cafeq.theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <script>try{var t=localStorage.getItem("cafeq.theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+  <script>if(!localStorage.getItem("cafeq.student.usn")){window.location.replace("./login.html");}</script>
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>

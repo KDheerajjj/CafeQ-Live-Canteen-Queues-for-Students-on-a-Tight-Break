@@ -1,0 +1,485 @@
+/* ============================================================
+   CafeQ – Login Page Styles
+   Theme: indigo/violet accent, dark slate background
+   NOTE: Green / Yellow / Red are reserved for queue status.
+         This file uses ONLY indigo, violet, slate, and neutrals.
+   ============================================================ */
+
+/* ---- Google Font loaded via <link> in HTML ---- */
+
+/* ---- Reset / Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Accent palette */
+  --accent-400: #818cf8;
+  --accent-500: #6366f1;
+  --accent-600: #4f46e5;
+  --accent-700: #4338ca;
+
+  /* Violet secondary */
+  --violet-500: #8b5cf6;
+
+  /* Slate / neutral */
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-100: #f1f5f9;
+  --white:      #ffffff;
+
+  /* Semantic */
+  --bg:          var(--slate-900);
+  --card-bg:     rgba(255, 255, 255, 0.045);
+  --card-border: rgba(255, 255, 255, 0.10);
+  --input-bg:    rgba(255, 255, 255, 0.06);
+  --input-border: rgba(255, 255, 255, 0.14);
+  --input-border-focus: var(--accent-500);
+  --text-primary: #e2e8f0;
+  --text-secondary: var(--slate-400);
+  --text-muted:   var(--slate-600);
+  --error-color:  #f87171;   /* rose-400 – not a "queue red"; it's form-validation */
+  --error-bg:     rgba(248, 113, 113, 0.10);
+
+  /* Layout */
+  --card-radius: 20px;
+  --input-radius: 10px;
+  --btn-radius: 10px;
+  --transition: 180ms ease;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---- Animated orb background ---- */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.18;
+  animation: orb-drift 20s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-500);
+  top: -150px;
+  left: -120px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--violet-500);
+  bottom: -100px;
+  right: -80px;
+  animation-delay: -7s;
+  animation-duration: 25s;
+}
+
+.orb-3 {
+  width: 280px;
+  height: 280px;
+  background: var(--accent-400);
+  top: 50%;
+  left: 60%;
+  animation-delay: -13s;
+  animation-duration: 18s;
+}
+
+@keyframes orb-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.08); }
+}
+
+/* ---- Page centre ---- */
+.page-center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Card ---- */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(99, 102, 241, 0.08);
+  padding: 2rem 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---- Brand ---- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 12px rgba(99,102,241,0.5));
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--accent-400), var(--violet-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 0.1rem;
+}
+
+/* ---- Tab bar ---- */
+.tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+  position: relative;
+  user-select: none;
+}
+
+.tab-btn svg {
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+
+.tab-btn:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 2px;
+}
+
+.tab-btn--active {
+  background: linear-gradient(135deg, var(--accent-600), var(--violet-500));
+  color: var(--white);
+  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.35);
+}
+
+.tab-btn:hover:not(.tab-btn--active) {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary);
+}
+
+/* ---- Form panels ---- */
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  animation: panel-in 240ms ease both;
+}
+
+.form-panel[hidden] {
+  display: none;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: -0.25rem;
+  margin-bottom: 0.1rem;
+}
+
+/* ---- Field group ---- */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate-300);
+  letter-spacing: 0.01em;
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.65rem 0.875rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.925rem;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--input-border-focus);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.field-input.field-input--mono {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.04em;
+}
+
+#s-usn {
+  text-transform: uppercase;
+}
+
+.field-input.has-error {
+  border-color: var(--error-color);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+}
+
+.field-input--password {
+  padding-right: 2.75rem;
+}
+
+/* ---- Password wrapper ---- */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper .field-input {
+  flex: 1;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: color var(--transition);
+  line-height: 0;
+}
+
+.password-toggle:hover {
+  color: var(--text-primary);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Inline error ---- */
+.field-error {
+  font-size: 0.775rem;
+  color: var(--error-color);
+  min-height: 1em;
+  display: block;
+  font-weight: 500;
+}
+
+/* ---- Global error banner ---- */
+.global-error {
+  background: var(--error-bg);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 8px;
+  padding: 0.65rem 0.875rem;
+  font-size: 0.825rem;
+  color: var(--error-color);
+  font-weight: 500;
+}
+
+/* ---- Submit button ---- */
+.submit-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-top: 0.25rem;
+  background: linear-gradient(135deg, var(--accent-600) 0%, var(--violet-500) 100%);
+  border: none;
+  border-radius: var(--btn-radius);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.925rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+  user-select: none;
+}
+
+.submit-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+}
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--accent-400);
+  outline-offset: 3px;
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ---- Loading spinner ---- */
+.btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.submit-btn.is-loading .btn-spinner {
+  display: block;
+}
+
+.submit-btn.is-loading .btn-text::after {
+  content: 'Signing in…';
+}
+
+.submit-btn.is-loading .btn-text {
+  font-size: 0;  /* hide original text, show ::after */
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Card footer ---- */
+.card-footer {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ---- Responsive tweaks ---- */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-radius: 16px;
+    gap: 1.25rem;
+  }
+  .brand-name {
+    font-size: 1.3rem;
+  }
+}
+
+/* ---- High-contrast / reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .orb, .form-panel {
+    animation: none;
+  }
+  .submit-btn, .tab-btn, .field-input, .password-toggle {
+    transition: none;
+  }
+}

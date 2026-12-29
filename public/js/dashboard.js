@@ -22,8 +22,21 @@ import {
 
 registerServiceWorker();
 
-// TODO(phase-2-notify): "remind me before my break" push notifications.
-//   Requirements and design: docs/push-notifications.md
+// Show student name and sign-out button from localStorage identity
+(function initStudentHeader() {
+  const nameEl   = document.getElementById("student-name");
+  const logoutEl = document.getElementById("student-logout");
+  const name = localStorage.getItem("cafeq.student.name");
+  if (nameEl && name) nameEl.textContent = `Hi, ${name.split(" ")[0]}`;
+  if (logoutEl) {
+    logoutEl.addEventListener("click", () => {
+      ["cafeq.student.name", "cafeq.student.usn", "cafeq.student.email"]
+        .forEach((k) => localStorage.removeItem(k));
+      window.location.href = "./login.html";
+    });
+  }
+})();
+
 
 const $ = (id) => document.getElementById(id);
 const cardsEl = $("cards");

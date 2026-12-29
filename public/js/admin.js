@@ -52,8 +52,9 @@ async function main() {
     $("who").textContent = "";
     $("sign-out").hidden = true;
     // Anonymous (student) sessions are not admin sessions.
+    // Redirect to the login page so they can authenticate properly.
     if (!user || user.isAnonymous) {
-      show("a-login");
+      window.location.replace("./login.html?from=admin&tab=admin");
       return;
     }
     $("who").textContent = user.email || "";
@@ -95,7 +96,11 @@ async function main() {
       );
     }
   });
-  $("sign-out").addEventListener("click", () => authMod.signOut(auth));
+  // Sign-out: clear Firebase session, go back to login page
+  $("sign-out").addEventListener("click", async () => {
+    await authMod.signOut(auth);
+    window.location.href = "./login.html";
+  });
 }
 
 // ---------------------------------------------------------------------------

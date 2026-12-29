@@ -311,3 +311,294 @@ table.data input, table.data select { font: inherit; font-size: 0.88rem; color: 
 .stat-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .stat-tile { background: var(--surface-2); border-radius: 12px; padding: 12px; }
 .stat-tile b { display: block; font-size: 1.5rem; }
+
+/* ==========================================================================
+   Login page  (login.html)
+   Uses the app's existing CSS variables — no extra colours.
+   --brand (orange) is used for the active tab and submit button.
+   Green / Yellow / Red remain reserved for queue status.
+   ========================================================================== */
+
+/* ---- Page shell ---- */
+.login-body {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- Animated orbs (decorative) ---- */
+.login-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.login-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+.login-orb-1 {
+  width: 480px; height: 480px;
+  background: var(--brand);
+  opacity: 0.08;
+  top: -160px; left: -120px;
+  animation: orb-drift 22s ease-in-out infinite alternate;
+}
+.login-orb-2 {
+  width: 360px; height: 360px;
+  background: var(--brand);
+  opacity: 0.06;
+  bottom: -100px; right: -80px;
+  animation: orb-drift 28s ease-in-out infinite alternate-reverse;
+}
+@keyframes orb-drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(30px,20px) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-orb { animation: none; }
+}
+
+/* ---- Outer wrapper ---- */
+.login-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---- Card ---- */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow), 0 20px 60px rgba(0,0,0,0.25);
+  padding: 1.75rem 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Glassmorphism only in dark mode — avoids odd look in light */
+[data-theme="dark"] .login-card {
+  background: rgba(58, 34, 21, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* ---- Brand ---- */
+.login-brand { display: flex; flex-direction: column; gap: 2px; }
+.login-logo  { font-size: 1.9rem; }
+.login-tagline {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---- Tab bar ---- */
+.login-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.login-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  user-select: none;
+}
+.login-tab svg { flex-shrink: 0; }
+.login-tab:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+.login-tab--active {
+  background: var(--brand);
+  color: var(--brand-text);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.login-tab:hover:not(.login-tab--active) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* ---- Panels ---- */
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  animation: lp-in 220ms ease both;
+}
+.login-panel[hidden] { display: none; }
+@keyframes lp-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-panel { animation: none; }
+}
+
+.login-hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---- Field group ---- */
+.lf-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.lf-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.lf-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.925rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.lf-input::placeholder { color: var(--muted); opacity: 0.7; }
+.lf-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+.lf-input.lf-has-error {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 18%, transparent);
+}
+.lf-mono {
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lf-pw-input { padding-right: 2.6rem; }
+
+/* ---- Password wrapper ---- */
+.lf-pw-wrap { position: relative; display: flex; align-items: center; }
+.lf-pw-wrap .lf-input { flex: 1; }
+.lf-pw-toggle {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  padding: 0.2rem;
+  border-radius: 4px;
+  line-height: 0;
+  transition: color 0.15s;
+}
+.lf-pw-toggle:hover { color: var(--text); }
+.lf-pw-toggle:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* ---- Inline error ---- */
+.lf-error {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: var(--red);
+  min-height: 1em;
+  display: block;
+}
+
+/* ---- Global error banner ---- */
+.lf-global-error {
+  background: var(--skip-bg);
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* ---- Submit button (extends existing .btn) ---- */
+.login-submit {
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.login-submit:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.login-submit:active:not(:disabled) { transform: translateY(0); }
+.login-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ---- Loading spinner (inside button) ---- */
+.lf-spinner {
+  display: none;
+  width: 15px; height: 15px;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+.login-submit.is-loading .lf-spinner { display: block; }
+.login-submit.is-loading .lf-btn-text { font-size: 0; }
+.login-submit.is-loading .lf-btn-text::after { content: 'Signing in…'; font-size: 1.05rem; }
+
+/* ---- Footer ---- */
+.login-footer {
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.4rem 1.2rem 1rem;
+    border-radius: 16px;
+    gap: 1rem;
+  }
+}
+

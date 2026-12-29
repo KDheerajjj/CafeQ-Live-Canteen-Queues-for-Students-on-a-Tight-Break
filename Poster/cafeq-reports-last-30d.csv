@@ -1,0 +1,6 @@
+id,cafe_id,cafe_name,queue_count,level,created_at,gps_accuracy_m
+Af4mAiVkcq47a8osMY9T,cafe-c,Cafe Mingos,4,yellow,2026-12-01T07:20:40.698Z,15
+kO5Qr7PkWyuAtPXeXG8k,cafe-a,M M Foods,4,yellow,2026-12-01T09:37:56.019Z,27
+1kWHudlU2M2GVn0wnxaT,cafe-b,Mingos Canteen,4,yellow,2026-12-01T10:32:15.597Z,83
+In7AUYAB3WHrFmEQvELq,cafe-b,Mingos Canteen,4,yellow,2026-12-01T10:36:55.037Z,81
+Zd2AUeUiwXSh1ZlaQYVl,cafe-b,Mingos Canteen,8,red,2026-12-28T02:44:56.531Z,71

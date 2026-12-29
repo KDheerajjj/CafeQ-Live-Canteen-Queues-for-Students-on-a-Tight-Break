@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CafeQ – Live canteen wait-time dashboard for RVCE students. Sign in to check queue lengths and set reminders." />
+  <title>CafeQ · Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="page-center">
+    <div class="login-card" role="main">
+
+      <!-- Brand -->
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="url(#brandGrad)"/>
+            <path d="M7 20 C7 20 7 10 14 10 C21 10 21 20 21 20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M10 20 L10 14" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 20 L18 14" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M7 20 L21 20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="14" cy="8" r="2" fill="white"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">CafeQ</h1>
+          <p class="brand-tagline">RVCE · Live Canteen Queues</p>
+        </div>
+      </div>
+
+      <!-- Role tabs -->
+      <div class="tab-bar" role="tablist" aria-label="Login role">
+        <button
+          id="tab-student"
+          class="tab-btn tab-btn--active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-student"
+          tabindex="0"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Student
+        </button>
+        <button
+          id="tab-admin"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-admin"
+          tabindex="-1"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Admin
+        </button>
+      </div>
+
+      <!-- ========== Student Panel ========== -->
+      <section
+        id="panel-student"
+        class="form-panel"
+        role="tabpanel"
+        aria-labelledby="tab-student"
+      >
+        <p class="form-hint">No password needed — just verify who you are.</p>
+
+        <form id="form-student" novalidate autocomplete="off">
+
+          <div class="field-group">
+            <label for="s-name" class="field-label">Full Name</label>
+            <input
+              id="s-name"
+              name="full_name"
+              type="text"
+              class="field-input"
+              placeholder="e.g. Dheeraj Kumar"
+              autocomplete="name"
+              required
+              aria-describedby="s-name-err"
+            />
+            <span id="s-name-err" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="s-usn" class="field-label">USN</label>
+            <input
+              id="s-usn"
+              name="usn"
+              type="text"
+              class="field-input field-input--mono"
+              placeholder="e.g. 1RV25CS059 / 1RZ25CS001"
+              autocomplete="off"
+              spellcheck="false"
+              required
+              aria-describedby="s-usn-err"
+            />
+            <span id="s-usn-err" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="s-email" class="field-label">College Email</label>
+            <input
+              id="s-email"
+              name="email"
+              type="email"
+              class="field-input"
+              placeholder="usn@rvce.edu.in"
+              autocomplete="email"
+              required
+              aria-describedby="s-email-err"
+            />
+            <span id="s-email-err" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div id="s-global-err" class="global-error" role="alert" aria-live="assertive" hidden></div>
+
+          <button id="btn-student" type="submit" class="submit-btn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+        </form>
+      </section>
+
+      <!-- ========== Admin Panel ========== -->
+      <section
+        id="panel-admin"
+        class="form-panel"
+        role="tabpanel"
+        aria-labelledby="tab-admin"
+        hidden
+      >
+        <p class="form-hint">Admin access is restricted to authorised staff only.</p>
+
+        <form id="form-admin" novalidate autocomplete="off">
+
+          <div class="field-group">
+            <label for="a-username" class="field-label">Username</label>
+            <input
+              id="a-username"
+              name="username"
+              type="text"
+              class="field-input field-input--mono"
+              placeholder="Admin username"
+              autocomplete="username"
+              required
+              aria-describedby="a-username-err"
+            />
+            <span id="a-username-err" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="a-password" class="field-label">Password</label>
+            <div class="password-wrapper">
+              <input
+                id="a-password"
+                name="password"
+                type="password"
+                class="field-input field-input--password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+                aria-describedby="a-password-err"
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="password-toggle"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <!-- Eye icon (password hidden) -->
+                <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <!-- Eye-off icon (password visible) -->
+                <svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+            <span id="a-password-err" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div id="a-global-err" class="global-error" role="alert" aria-live="assertive" hidden></div>
+
+          <button id="btn-admin" type="submit" class="submit-btn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+        </form>
+      </section>
+
+      <!-- Footer -->
+      <footer class="card-footer">
+        <span>RVCE Campus · 2025</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='login.js') }}"></script>
+</body>
+</html>
