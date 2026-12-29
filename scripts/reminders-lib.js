@@ -21,14 +21,14 @@ export function toIstParts(date = new Date()) {
 }
 
 /**
- * Compute all 5-minute slots in (lastRun, now], capped at the last 10 minutes.
+ * Compute all 5-minute slots in (lastRun, now], capped at the last 15 minutes.
  * Each slot is "<weekday>-<HH:MM>" in Asia/Kolkata, e.g. "1-12:20".
  * Handles midnight rollover and weekday boundaries cleanly.
  */
 export function computeDueSlots(now = new Date(), lastRun = null) {
   const nowMs = now instanceof Date ? now.getTime() : Number(now);
-  const tenMinAgo = nowMs - 10 * 60 * 1000;
-  const startMs = lastRun != null ? Math.max(Number(lastRun), tenMinAgo) : tenMinAgo;
+  const lookbackAgo = nowMs - 15 * 60 * 1000;
+  const startMs = lastRun != null ? Math.max(Number(lastRun), lookbackAgo) : lookbackAgo;
 
   // Step through 5-minute boundaries in (startMs, nowMs]
   const FIVE_MIN = 5 * 60 * 1000;
@@ -51,13 +51,20 @@ export function computeDueSlots(now = new Date(), lastRun = null) {
 
 /**
  * Return true if a reminder is due for `slot` on `todayStr` ("YYYY-MM-DD").
+ * A 5-minute slot (e.g. "2-12:20") matches any reminder.at in [12:20, 12:25).
  */
 export function isReminderDue(reminder, slot, todayStr) {
   if (!reminder || reminder.paused) return false;
   if (reminder.last_sent === todayStr) return false;
   const [dayStr, timeStr] = String(slot).split("-");
   const day = Number(dayStr);
-  return reminder.at === timeStr && Array.isArray(reminder.days) && reminder.days.includes(day);
+  if (!Array.isArray(reminder.days) || !reminder.days.includes(day)) return false;
+  const [sh, sm] = String(timeStr || "").split(":").map(Number);
+  const [rh, rm] = String(reminder.at || "").split(":").map(Number);
+  if ([sh, sm, rh, rm].some(Number.isNaN)) return false;
+  const slotMin = sh * 60 + sm;
+  const remMin = rh * 60 + rm;
+  return remMin >= slotMin && remMin < slotMin + 5;
 }
 
 /**

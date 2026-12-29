@@ -70,12 +70,19 @@ function computeReminderAt(classEnd, leadMin) {
   return `${rh}:${rm}`;
 }
 
+function slotForTime(at) {
+  const [hh, mm] = String(at || "00:00").split(":").map(Number);
+  const bucketMin = Math.floor(mm / 5) * 5;
+  return `${String(hh).padStart(2, "0")}:${String(bucketMin).padStart(2, "0")}`;
+}
+
 function computeSlots(reminders) {
   const set = new Set();
   for (const r of reminders) {
     if (r.paused) continue;
+    const bucket = slotForTime(r.at);
     for (const d of r.days || []) {
-      set.add(`${d}-${r.at}`);
+      set.add(`${d}-${bucket}`);
     }
   }
   return Array.from(set).sort();
@@ -95,6 +102,14 @@ async function getFcmToken(swReg) {
   const { app } = await getFirebase();
   const msgMod = await import(`${CDN}/firebase-messaging.js`);
   const messaging = msgMod.getMessaging(app);
+  msgMod.onMessage(messaging, (payload) => {
+    const title = payload?.notification?.title || "CafeQ — break reminder";
+    const body = payload?.notification?.body || "";
+    showNotice(`${title}: ${body}`);
+    if (Notification.permission === "granted" && swReg?.showNotification) {
+      swReg.showNotification(title, { body, icon: "./icons/icon-192.png" });
+    }
+  });
   return msgMod.getToken(messaging, {
     vapidKey: FCM_VAPID_PUBLIC_KEY,
     serviceWorkerRegistration: swReg,
@@ -321,7 +336,9 @@ async function init() {
         state.paused = Boolean(data.paused);
         state.reminders = Array.isArray(data.reminders) ? data.reminders : [];
         state.token = await getFcmToken(swReg);
-        if (state.token && state.token !== data.token) {
+        const expectedSlots = computeSlots(state.reminders);
+        const slotsChanged = JSON.stringify(expectedSlots) !== JSON.stringify(data.slots || []);
+        if ((state.token && state.token !== data.token) || slotsChanged) {
           await saveSubscription();
         }
         showSubscribedUI();
