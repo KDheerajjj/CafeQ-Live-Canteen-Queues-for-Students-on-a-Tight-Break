@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-      - run: npm ci --omit=dev || npm install --no-save firebase-admin
+      - run: npm install --no-save firebase-admin@^12.7.0
       - name: Run reminder sender
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
